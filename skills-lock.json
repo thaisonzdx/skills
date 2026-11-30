@@ -1,6 +1,20 @@
 {
   "version": 2,
   "skills": {
+    "event-photo-sort": {
+      "source": "thaisonzdx/skills",
+      "commit": "aecd25632a6810dae5326ff0801c0581dfd59c0d",
+      "sourceType": "github",
+      "skillPath": "skills/event-photo-sort/SKILL.md",
+      "computedHash": "dd5a65f5704f5d53f4da43d2607965c09790acab49d1afb8ac03916e8179c777"
+    },
+    "gitcheck": {
+      "source": "thaisonzdx/skills",
+      "commit": "aecd25632a6810dae5326ff0801c0581dfd59c0d",
+      "sourceType": "github",
+      "skillPath": "skills/gitcheck/SKILL.md",
+      "computedHash": "62e75a190f161a8eccdf01ab76ea85d3074ee17c81a3e3cd640b60c3aefcfe8f"
+    },
     "skill-creator": {
       "source": "anthropics/skills",
       "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
