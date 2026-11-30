@@ -1,34 +1,29 @@
 Skills I made along the way. Each one started as a chore I kept explaining to my coding agent over and over, until it made more sense to write it down once and reuse it everywhere. They are shaped by my own projects and habits, tested on sample cases before they land here, and they work with Claude Code, Codex, Cursor, Copilot and any other agent the [skills](https://skills.sh) CLI supports.
 
-| Skill | Born from | Needs |
+## Contents
+
+| Skill | Born from | Jump to |
 |---|---|---|
-| [gitcheck](#gitcheck) | Seven slightly different `commit` skills scattered across my projects, each tweaked by hand, now merged into one: branches, commits, sprint releases and history checks, with clear say over who authors what | `git`, `sh`, `python3` |
-| [event-photo-sort](#event-photo-sort) | Sorting event albums from several photographers, where one camera is always set to the wrong hour | `exiftool`, `ffmpeg`, `python3` |
+| [**gitcheck**](#gitcheck) | Seven slightly different `commit` skills scattered across my projects, each tweaked by hand, now merged into one: branches, commits, sprint releases and history checks, with clear say over who authors what | [Install](#install-gitcheck) · [Use](#use-gitcheck) · [Modes](#what-gitcheck-does) · [Authorship and config](#gitcheck-authorship-and-config) |
+| [**event-photo-sort**](#event-photo-sort) | Sorting event albums from several photographers, where one camera is always set to the wrong hour | [Install](#install-event-photo-sort) · [Use](#use-event-photo-sort) · [How it works](#how-event-photo-sort-works) · [Output](#event-photo-sort-output) |
 
-## Install
-
-```sh
-npx skills add thaisonzdx/skills --skill gitcheck
-npx skills add thaisonzdx/skills --skill event-photo-sort
-```
-
-| To | Run |
-|---|---|
-| See what the repo offers | `npx skills add thaisonzdx/skills --list` |
-| Install for one agent only | `npx skills add thaisonzdx/skills --skill gitcheck -a claude-code` |
-| Install for all your projects | `npx skills add thaisonzdx/skills --skill gitcheck -g` |
-| Check for updates | `npx skills check` |
-| Update | `npx skills update gitcheck` |
-
-The repository is private: installing uses your own GitHub access (git credentials, GitHub CLI or SSH).
-
-Once installed, the agent picks a skill up from what you ask. You can also call one by name, e.g. `/gitcheck`.
+Also: [Updating and other install options](#updating-and-other-install-options) · [Repository layout](#repository-layout)
 
 ## gitcheck
 
 I edit, the agent handles git. It turns uncommitted work into well-named branches and Conventional Commits, merges them per the project's flow, credits the right author and co-authors, and keeps the history readable. Each project remembers its own conventions, so I stop repeating them.
 
-**Ask for things like:**
+### Install gitcheck
+
+```sh
+npx skills add thaisonzdx/skills --skill gitcheck
+```
+
+Needs `git`, `sh` and `python3` (for the audit script).
+
+### Use gitcheck
+
+Just ask; the agent picks the skill up, or call it as `/gitcheck`:
 
 - "commit giúp mình mấy thay đổi này, phần search là ticket WEB-12"
 - "commit với message 'Updated login page and fixed some bugs.'" (it proposes a better message and splits unrelated changes)
@@ -36,7 +31,7 @@ I edit, the agent handles git. It turns uncommitted work into well-named branche
 - "kiểm tra mấy commit chưa push xem message và author có đúng không"
 - "thiết lập gitcheck cho repo này"
 
-**What it does:**
+### What gitcheck does
 
 | Mode | Result |
 |---|---|
@@ -48,9 +43,11 @@ I edit, the agent handles git. It turns uncommitted work into well-named branche
 
 It never pushes on its own, never rewrites pushed commits, and never touches your `user.name` / `user.email`.
 
-**Authorship.** Work commits, merges into `dev`, and merges into `main` can each have their own author and co-authors: you, the agent (`Claude <noreply@anthropic.com>`), or anyone else. Without a saved default it asks once and proposes; with one it states it in the plan and asks again only when something doesn't fit (another agent, a teammate's code, a missing git identity).
+### gitcheck authorship and config
 
-**Config.** Two places, both plain `git config`:
+Work commits, merges into `dev`, and merges into `main` can each have their own author and co-authors: you, the agent (`Claude <noreply@anthropic.com>`), or anyone else. Without a saved default it asks once and proposes; with one it states it in the plan and asks again only when something doesn't fit (another agent, a teammate's code, a missing git identity).
+
+Settings live in two places, both plain `git config`:
 
 ```ini
 # .gitcheck at the repo root, committed: team conventions
@@ -79,20 +76,37 @@ Every key: [skills/gitcheck/references/config.md](skills/gitcheck/references/con
 
 After an event I get photos from several cameras, and the album only reads well once they are in true time order. I drop them in a folder and answer a few questions; the agent finds the camera with the bad clock, measures the offset by looking at the photos, renames everything to `IMG_YYYYMMDDHHMMSS` by real capture time, and writes those dates back into the files.
 
-**Ask for things like:**
+### Install event-photo-sort
+
+```sh
+npx skills add thaisonzdx/skills --skill event-photo-sort
+brew install exiftool ffmpeg
+```
+
+Needs `exiftool`, `ffmpeg` and `python3`.
+
+### Use event-photo-sort
+
+Put one event's photos in a folder and ask, or call it as `/event-photo-sort`:
 
 - "xử lý loạt ảnh mới trong ~/Pictures/devfest-2026"
 - "sắp xếp album sự kiện này, chia theo từng đoạn giúp mình"
 - "máy Canon bị lệch giờ, ghép ảnh 3 máy lại cho đúng thứ tự"
 
-**How it works:**
+Writing dates overwrites the original files: keep a backup.
+
+### How event-photo-sort works
 
 1. Reads capture times per camera and warns about cameras whose whole range sits early or late, odd hours, or wrong timezone tags.
 2. Builds contact-sheet grids with ffmpeg and looks at them: the same moment in two cameras gives the exact offset (`offset.py`), photos without EXIF get placed in the right scene, and the day splits into segments.
 3. Asks once: event date, shifts, photos without a time, flat album or one folder per segment, backup.
 4. Renames (dry run first), rewrites EXIF/XMP/IPTC and Finder dates in the event's timezone (+07:00 by default), optionally moves photos into segment folders, then checks the result.
 
-**Output, inside the photo folder:**
+Homebrew's ffmpeg has no `drawtext`, so grid tiles carry a colour stripe per camera and each sheet comes with a `.txt` index instead of labels.
+
+### event-photo-sort output
+
+Inside the photo folder:
 
 | What | Where |
 |---|---|
@@ -101,16 +115,27 @@ After an event I get photos from several cameras, and the album only reads well 
 | Old → new name logs | `_logs/*.csv` |
 | Grids it looked at | `_grids/` (safe to delete) |
 
-Writing dates overwrites the original files: keep a backup. Homebrew's ffmpeg has no `drawtext`, so grid tiles carry a colour stripe per camera and each sheet comes with a `.txt` index instead of labels.
+More, in Vietnamese: [skills/event-photo-sort/README.md](skills/event-photo-sort/README.md).
 
-More: [skills/event-photo-sort/README.md](skills/event-photo-sort/README.md) (Vietnamese).
+## Updating and other install options
+
+| To | Run |
+|---|---|
+| See every skill in this repo | `npx skills add thaisonzdx/skills --list` |
+| Install for one agent only | `npx skills add thaisonzdx/skills --skill <name> -a claude-code` |
+| Install for all your projects | `npx skills add thaisonzdx/skills --skill <name> -g` |
+| Check for updates | `npx skills check` |
+| Update | `npx skills update <name>` |
+
+The repository is private: installing uses your own GitHub access (git credentials, GitHub CLI or SSH).
 
 ## Repository layout
 
 ```
-skills/<name>/SKILL.md     one folder per skill: SKILL.md, references/, scripts/
-.agents/skills/            skills installed from other repos for working on this one (e.g. skill-creator)
-skills-lock.json           versions of those installed skills
+skills/<name>/       one folder per skill: SKILL.md, references/, scripts/
+.agents/skills/      skills installed for working on this repo: skill-creator, plus this repo's own skills
+.claude/skills/      links to the .agents copies, for Claude Code
+skills-lock.json     the version of each installed skill
 ```
 
-Skills are written and tested with [skill-creator](https://github.com/anthropics/skills): each is run on sample cases with and without the skill and graded before it lands here. The test workspaces (`*-workspace/`) stay local.
+Skills are written and tested with [skill-creator](https://github.com/anthropics/skills): each is run on sample cases with and without the skill and graded before it lands here. The test workspaces stay local.
