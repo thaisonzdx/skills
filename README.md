@@ -5,11 +5,13 @@ Agent skills by thaisonzdx, installable with the [skills](https://skills.sh) CLI
 | Skill | What it does |
 |---|---|
 | [gitcheck](skills/gitcheck/SKILL.md) | Commit, branch, merge, release and audit git work: Agile/Scrum flow (work branch → `dev`, `dev` → `main` per sprint, all `--no-ff`), Conventional Commits, per-project author / co-author rules, message review, pre-commit checks, signed commits, release notes. |
+| [event-photo-sort](skills/event-photo-sort/SKILL.md) | Sort an event album shot on several cameras into one timeline: detect and measure wrong camera clocks (also from ffmpeg contact-sheet grids), place photos without EXIF, rename to `IMG_YYYYMMDDHHMMSS`, rewrite EXIF/XMP/IPTC/Finder dates, optionally split into segment folders. |
 
 ## Install
 
 ```sh
 npx skills add thaisonzdx/skills --skill gitcheck
+npx skills add thaisonzdx/skills --skill event-photo-sort
 ```
 
 List everything in the repo first:
@@ -51,4 +53,4 @@ git config --local gitcheck.release.coauthor agent
 
 See [skills/gitcheck/references/config.md](skills/gitcheck/references/config.md) for every key.
 
-Requires `git`, `sh` and `python3` (for the audit script).
+Requires `git`, `sh` and `python3` (for the audit script). event-photo-sort needs `exiftool`, `ffmpeg` and `python3`.
