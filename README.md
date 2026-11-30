@@ -1,11 +1,9 @@
-# skills
+Skills I made along the way. Each one started as a chore I kept explaining to my coding agent over and over, until it made more sense to write it down once and reuse it everywhere. They are shaped by my own projects and habits, tested on sample cases before they land here, and they work with Claude Code, Codex, Cursor, Copilot and any other agent the [skills](https://skills.sh) CLI supports.
 
-Agent skills for Claude Code, Codex, Cursor, Copilot and other coding agents, installable with the [skills](https://skills.sh) CLI.
-
-| Skill | For | Needs |
+| Skill | Born from | Needs |
 |---|---|---|
-| [gitcheck](#gitcheck) | Commits, branches, merges, sprint releases and history audits with clear authorship | `git`, `sh`, `python3` |
-| [event-photo-sort](#event-photo-sort) | Turning a multi-camera event album into one correct timeline | `exiftool`, `ffmpeg`, `python3` |
+| [gitcheck](#gitcheck) | Seven slightly different `commit` skills scattered across my projects, each tweaked by hand, now merged into one: branches, commits, sprint releases and history checks, with clear say over who authors what | `git`, `sh`, `python3` |
+| [event-photo-sort](#event-photo-sort) | Sorting event albums from several photographers, where one camera is always set to the wrong hour | `exiftool`, `ffmpeg`, `python3` |
 
 ## Install
 
@@ -28,7 +26,7 @@ Once installed, the agent picks a skill up from what you ask. You can also call 
 
 ## gitcheck
 
-Turns uncommitted work into well-named branches and Conventional Commits, merges them per the project's flow, credits the right author and co-authors, and keeps history clean.
+I edit, the agent handles git. It turns uncommitted work into well-named branches and Conventional Commits, merges them per the project's flow, credits the right author and co-authors, and keeps the history readable. Each project remembers its own conventions, so I stop repeating them.
 
 **Ask for things like:**
 
@@ -79,7 +77,7 @@ Every key: [skills/gitcheck/references/config.md](skills/gitcheck/references/con
 
 ## event-photo-sort
 
-For an event shot on several cameras, often with one body set to the wrong hour: it finds the bad clock, measures the offset, renames everything to `IMG_YYYYMMDDHHMMSS` by real capture time, and writes those dates back into the files.
+After an event I get photos from several cameras, and the album only reads well once they are in true time order. I drop them in a folder and answer a few questions; the agent finds the camera with the bad clock, measures the offset by looking at the photos, renames everything to `IMG_YYYYMMDDHHMMSS` by real capture time, and writes those dates back into the files.
 
 **Ask for things like:**
 
