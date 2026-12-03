@@ -6,6 +6,7 @@ Skills I made along the way. Each one started as a chore I kept explaining to my
 |---|---|---|
 | [**gitcheck**](#gitcheck) | Seven slightly different `commit` skills scattered across my projects, each tweaked by hand, now merged into one: branches, commits, sprint releases and history checks, with clear say over who authors what | [Install](#install-gitcheck) · [Use](#use-gitcheck) · [Modes](#what-gitcheck-does) · [Authorship and config](#gitcheck-authorship-and-config) |
 | [**event-photo-sort**](#event-photo-sort) | Sorting event albums from several photographers, where one camera is always set to the wrong hour | [Install](#install-event-photo-sort) · [Use](#use-event-photo-sort) · [How it works](#how-event-photo-sort-works) · [Output](#event-photo-sort-output) |
+| [**guide-me**](#guide-me) | Wanting to learn a codebase by doing the work myself, with the agent as coach instead of the one typing | [Install](#install-guide-me) · [Use](#use-guide-me) · [How guide-me works](#how-guide-me-works) |
 
 Also: [Updating and other install options](#updating-and-other-install-options) · [Repository layout](#repository-layout)
 
@@ -116,6 +117,35 @@ Inside the photo folder:
 | Grids it looked at | `_grids/` (safe to delete) |
 
 More, in Vietnamese: [skills/event-photo-sort/README.md](skills/event-photo-sort/README.md).
+
+## guide-me
+
+Coach mode. The agent reads the code, splits the task into short rounds of hands-on steps (where, what, why, how to check), then reviews my diff and leads the next round. It never edits a file or runs a state-changing command itself: I type, I run, it watches and explains.
+
+### Install guide-me
+
+```sh
+npx skills add thaisonzdx/skills --skill guide-me
+```
+
+No dependencies.
+
+### Use guide-me
+
+Ask for guidance instead of the result, or call it as `/guide-me`:
+
+- "hướng dẫn mình thêm phân trang cho trang danh sách user, để mình tự code"
+- "cầm tay chỉ việc giúp mình setup ESLint cho repo này"
+- "walk me through fixing this failing test, don't touch the code"
+
+It stays on until I say to leave guide mode ("thôi, làm hộ mình đi").
+
+### How guide-me works
+
+1. Restates the goal, reads the relevant code, gives a short roadmap.
+2. Writes the next 2–5 steps, each with where, what, why and how to check; literal code only for boilerplate or when I'm stuck.
+3. When I'm done, reads `git diff` and the output I paste, points out issues with `file:line` and tells me how to fix them, hints first, answers last.
+4. Repeats until done, then a final review and what's left.
 
 ## Updating and other install options
 
